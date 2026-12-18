@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08221b">
+<title>Feliz Navidad, Tiaaa Pajola</title>
+<style>
+:root{
+  --bg1:#08221b;--bg2:#155240;--mint:#8df0cc;--gold:#ffe08a;
+  --cream:#fffaf2;--ink:#16382e;--red:#c93b4b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;overflow-x:hidden}
+body{
+  min-height:100vh;min-height:100svh;color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  background:radial-gradient(ellipse at top,#175845 0%,var(--bg1) 54%,#04130f 100%);
+  text-align:center;-webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;cursor:pointer;-webkit-appearance:none;touch-action:manipulation}
+#lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:5;display:flex;justify-content:space-around;pointer-events:none;opacity:0;transition:opacity 1s}
+#lights i{width:10px;height:15px;border-radius:50%;margin-top:5px;box-shadow:0 0 13px currentColor;animation:blink 1.3s infinite}
+@keyframes blink{50%{opacity:.25;transform:scale(.75)}}
+.snow{position:fixed;top:-30px;z-index:1;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg);opacity:.2}}
+main{position:relative;z-index:3;max-width:590px;margin:0 auto;padding:calc(58px + env(safe-area-inset-top,0px)) 18px calc(40px + env(safe-area-inset-bottom,0px))}
+h1{font-size:clamp(2.25rem,10vw,3.65rem);line-height:1.08;color:var(--gold);margin:12px 0;text-shadow:0 0 20px #ffe08a70}
+.sub{font-size:1.08rem;line-height:1.55;opacity:.94}
+.nickname{font-size:1.45rem;color:var(--mint);font-style:italic;margin:8px 0 14px}
+#bigGift{font-size:6.8rem;border:0;background:none;filter:drop-shadow(0 0 18px #ffe08a66);animation:wobble 1.6s infinite}
+@keyframes wobble{50%{transform:rotate(7deg) scale(1.08)}}
+.action{display:block;margin:14px auto;padding:14px 24px;border:0;border-radius:30px;background:linear-gradient(135deg,#d64550,#96202e);color:white;font-size:1.05rem;box-shadow:0 7px 22px #0005}
+#intro.fade{animation:fade .7s forwards}
+@keyframes fade{to{opacity:0;transform:scale(.8)}}
+#show{display:none}
+#show.visible{display:block;animation:appear .9s both}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#tree{font-size:5rem;filter:drop-shadow(0 0 14px #ffe08a88);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{transform:scale(1.07);filter:drop-shadow(0 0 24px var(--gold))}}
+.note{display:inline-block;background:var(--cream);color:var(--ink);padding:11px 16px;border-radius:7px;transform:rotate(-2deg);box-shadow:0 5px 15px #0005;margin:8px 0}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0;opacity:0;transition:opacity 1s}
+#grid.visible{opacity:1}
+.gift{aspect-ratio:1;border:2px dashed #ffe08aa0;border-radius:17px;background:#ffffff14;font-size:clamp(2.4rem,12vw,3.3rem);animation:bob 2s infinite ease-in-out}
+.gift:nth-child(2n){animation-delay:.35s}.gift:nth-child(3n){animation-delay:.7s}
+.gift.open{animation:none;border-style:solid;background:#ffe08a28}
+@keyframes bob{50%{transform:translateY(-7px)}}
+#count{min-height:1.5em;opacity:.9}
+#letterBtn{margin-top:8px}
+#final{display:none;color:var(--gold);font-size:1.2rem;line-height:1.55;margin:22px 0}
+#final.visible{display:block;animation:appear 1s both}
+#modal{position:fixed;inset:0;z-index:20;background:#000a;display:none;align-items:center;justify-content:center;padding:22px}
+#modal.visible{display:flex}
+.card{background:var(--cream);color:var(--ink);border-radius:22px;padding:25px 22px;max-width:390px;width:100%;max-height:82vh;overflow:auto;box-shadow:0 0 35px #ffe08a66;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+.card .emoji{font-size:3.2rem}
+.card p{font-size:1.16rem;line-height:1.5;white-space:pre-line;margin:12px 0 20px}
+.card p.letter{text-align:left;font-size:1.02rem}
+.card button{border:0;border-radius:24px;background:var(--red);color:white;padding:11px 24px}
+#mute{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;border:0;border-radius:50%;background:#ffffff25;color:white;font-size:1.2rem;display:none}
+#santa{position:fixed;top:17vh;left:-60vw;z-index:7;font-size:3rem;white-space:nowrap;display:none;filter:drop-shadow(0 0 12px var(--gold));animation:fly 7s linear forwards}
+@keyframes fly{to{left:115vw}}
+#santaMsg{position:fixed;top:31vh;left:0;right:0;z-index:7;color:var(--gold);font-size:1.3rem;text-shadow:0 0 12px var(--gold);opacity:0;transition:opacity .5s;pointer-events:none}
+#santaMsg.visible{opacity:1}
+#game{position:fixed;inset:0;z-index:10;display:none;overflow:hidden;touch-action:none;background:radial-gradient(ellipse at top,#175845,var(--bg1) 70%)}
+#hud{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;color:var(--gold);font-size:1.15rem;text-shadow:0 2px 5px #000}
+#hint{position:absolute;top:calc(58px + env(safe-area-inset-top,0px));left:0;right:0;padding:0 22px;font-size:1rem;transition:opacity .8s}
+#basket{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;font-size:3.5rem;transform:translateX(-50%);filter:drop-shadow(0 0 12px var(--gold))}
+.item{position:absolute;top:0;margin-left:-18px;font-size:2.2rem;pointer-events:none}
+@media(max-width:360px){main{padding-left:14px;padding-right:14px}.gift{font-size:2.45rem}}
+</style>
+</head>
+<body>
+<div id="lights"></div><div id="santa">🎅🛷🦌</div><div id="santaMsg">¡Jo, jo, jo! ¡Tiaaa Pajola, hasta el trineo frena para saludarte! 💚</div>
+<button id="mute" aria-label="Activar o silenciar música">🔊</button>
+<div id="game">
+  <div id="hud"><span id="level">Nivel 1</span><span id="score">🎁 0 / 10</span></div>
+  <div id="hint">Mueve la cesta con el dedo para atrapar regalos. ¡Evita el carbón!</div>
+  <div id="basket">🧺</div>
+</div>
+<main>
+  <section id="intro">
+    <div style="font-size:2rem">✨ 🎄 ✨</div>
+    <h1>¡Feliz Navidad,<br>Tiaaa Pajola!</h1>
+    <div class="nickname">Paola Cupul · edición especial 💚</div>
+    <p class="sub">Tengo una sorpresa preparada para ti.<br>Solo tienes que abrir este regalito… 🎁</p>
+    <button id="bigGift" aria-label="Abrir regalo">🎁</button>
+    <button class="action" id="start">Abrir tu sorpresa navideña</button>
+  </section>
+  <section id="show">
+    <div id="tree">🎄</div>
+    <h1>¡Para ti, Tiaaa Pajola!</h1>
+    <div class="nickname">Paola Cupul · con «j» y triple «a» obligatorias ✨</div>
+    <div class="note">📜 Santa dejó unos mensajitos por aquí…</div>
+    <p class="sub">Abre los seis regalos y descubre lo que tienen para ti.</p>
+    <div id="grid"></div>
+    <div id="count">Regalos abiertos: 0 de 6</div>
+    <button class="action" id="letterBtn">💌 Leer mi carta para ti</button>
+    <div id="final">Que nunca te falten motivos para sonreír, sueños por cumplir ni gente que te quiera muchísimo (y te siga gritando «¡Tiaaa Pajola!» con cariño). ¡Feliz Navidad! 💚🎅</div>
+  </section>
+</main>
+<div id="modal"><div class="card"><div class="emoji" id="modalEmoji"></div><p id="modalText"></p><button id="close">Cerrar</button></div></div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const messages=[
+ ["🌟","Que esta Navidad te regale momentos preciosos, abrazos sinceros y muchas razones para reír hasta que duela la panza."],
+ ["🎁","Que el año que viene venga cargado de oportunidades, aventuras bonitas, salud y sueños cumplidos."],
+ ["🍬","Tienes ese don de volver cualquier rato normal en pura risa y ocurrencia. ¡Que nunca falte la alegría de tener a la Tiaaa Pajola cerca!"],
+ ["😂","En el documento dice Paola Cupul, pero aquí el título oficial es «Tiaaa Pajola»: mínimo tres «a» en el «Tiaaa» para llamarte como se debe y esa «j» misteriosa que ya es marca registrada (seguro se le escapó a Santa entre tanto «jo, jo, jo»). ¡Lo único que te falta es bajarle un poquito a lo tremenda! 😂💚"],
+ ["💚","Que nunca te falte alguien que te escuche, te valore y te recuerde cada día lo increíble y especial que eres."],
+ ["✨","Te deseo mucha paz, salud, cariño del bueno y un montón de momentos que se conviertan en recuerdos felices."]
+];
+const letter=`Querida Tiaaa Pajola: 💚
+
+Quería prepararte un detalle diferente para desearte una Navidad muy bonita. Espero que estos días estén llenos de alegría, tranquilidad, risas y momentos especiales junto a las personas que quieres.
+
+Y sobre tu apodo… aunque oficialmente seas Paola Cupul, contigo la regla es clara: el «Tiaaa» va estirado con triple «a» y la «j» de «Pajola» no se negocia. Hasta Santa tuvo que aceptarlo después de prestarla con tanto «jo, jo, jo». 😂 Es el nombre perfecto para alguien con personalidad de sobra, ocurrencias únicas y esa forma tan tuya de hacerte notar.
+
+Fuera de bromas, deseo que el próximo año te traiga muchas oportunidades, metas cumplidas, salud y mil motivos para sonreír. Gracias por tu forma de ser y por tantos buenos momentos.
+
+¡Feliz Navidad, Tiaaa Pajola! 🎄💚`;
+let opened=0,letterOpened=false,audio=null,master=null,muted=false,game=null,afterModal=null;
+const colors=["#ff5f73","#ffe08a","#7ef2c8","#82d4ff","#ffb86c"];
+for(let i=0;i<14;i++){const bulb=document.createElement("i");bulb.style.background=colors[i%colors.length];bulb.style.color=colors[i%colors.length];bulb.style.animationDelay=(i*.13)+"s";$("lights").appendChild(bulb)}
+const grid=$("grid");
+messages.forEach((m,i)=>{const b=document.createElement("button");b.className="gift";b.textContent="🎁";b.setAttribute("aria-label","Abrir regalo "+(i+1));b.addEventListener("click",()=>openGift(i,b));grid.appendChild(b)});
+function confetti(symbols,count=12){for(let i=0;i<count;i++){const s=document.createElement("span");s.className="snow";s.textContent=symbols[Math.floor(Math.random()*symbols.length)];s.style.left=Math.random()*100+"vw";s.style.fontSize=(15+Math.random()*19)+"px";s.style.setProperty("--dx",(Math.random()*90-45)+"px");s.style.animationDuration=(3+Math.random()*4)+"s";s.addEventListener("animationend",()=>s.remove());document.body.appendChild(s)}}
+function showModal(emoji,text,isLetter=false,callback=null){$("modalEmoji").textContent=emoji;$("modalText").textContent=text;$("modalText").className=isLetter?"letter":"";$("modal").classList.add("visible");afterModal=callback}
+function closeModal(){$("modal").classList.remove("visible");if(afterModal){const f=afterModal;afterModal=null;f()}checkFinished()}
+$("close").addEventListener("click",closeModal);
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
+function openGift(i,b){if(b.classList.contains("open"))return;b.classList.add("open");b.textContent=messages[i][0];opened++;$("count").textContent="Regalos abiertos: "+opened+" de 6";showModal(messages[i][0],messages[i][1]);chime();confetti(["✨","⭐","💚","🎉"],10)}
+$("letterBtn").addEventListener("click",()=>{letterOpened=true;showModal("💌",letter,true);chime();checkFinished()});
+function checkFinished(){if(opened===6&&letterOpened)$("final").classList.add("visible")}
+const notes={C:261.63,D:293.66,E:329.63,F:349.23,G:392};
+const song=[["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],["E",1],["G",1],["C",1.5],["D",.5],["E",4],["F",1],["F",1],["F",1.5],["F",.5],["F",1],["E",1],["E",1],["E",.5],["E",.5],["E",1],["D",1],["D",1],["E",1],["D",2],["G",2]];
+function tone(freq,start,duration,volume=.12,type="sine"){if(!audio||muted)return;const osc=audio.createOscillator(),gain=audio.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,start);gain.gain.linearRampToValueAtTime(volume,start+.02);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(gain);gain.connect(master);osc.start(start);osc.stop(start+duration+.03)}
+function musicLoop(){if(!audio)return;let t=audio.currentTime+.1;const beat=.32;song.forEach(n=>{const f=notes[n[0]];tone(f,t,n[1]*beat*1.5,.10,"triangle");t+=n[1]*beat});setTimeout(()=>{if(audio)musicLoop()},Math.max(100,(t-audio.currentTime)*1000+300))}
+function startAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();if(audio.state==="suspended")audio.resume();master=audio.createGain();master.gain.value=.55;master.connect(audio.destination);musicLoop();$("mute").style.display="block"}catch(e){}}
+function chime(){if(!audio||muted)return;const t=audio.currentTime;[784,988,1175,1568].forEach((f,i)=>tone(f,t+i*.08,.55,.12))}
+$("mute").addEventListener("click",()=>{muted=!muted;if(master)master.gain.value=muted?0:.55;$("mute").textContent=muted?"🔇":"🔊"});
+function santaFly(){const s=$("santa");s.style.display="block";$("santaMsg").classList.add("visible");setTimeout(()=>{s.style.display="none";$("santaMsg").classList.remove("visible");showGame(0)},7100)}
+function begin(){if(begin.done)return;begin.done=true;startAudio();$("lights").style.opacity=1;$("intro").classList.add("fade");setTimeout(()=>{$("intro").style.display="none"},700);confetti(["🎉","✨","⭐","🎁"],24);santaFly();setInterval(()=>confetti(["❄️","❅","✨"],2),900)}
+$("start").addEventListener("click",begin);$("bigGift").addEventListener("click",begin);
+
+const levels=[{goal:10,speed:3,delay:850,title:"¡Nivel 1 completado! 🎉",message:"¡Muy bien, Tiaaa Pajola! Hasta los renos gritaron «¡Tiaaa!» cuando atrapaste los regalos. Ahora viene un poquito más de velocidad."},{goal:16,speed:4.7,delay:610,title:"¡Nivel 2 completado! 🏆",message:"¡Lo lograste, Pajola! Ni un carbón te detuvo; reflejos de tía legendaria. 😂 Gracias por jugar; ahora sí, vienen tus regalitos."}];
+function updateScore(){if(game)$("score").textContent="🎁 "+game.score+" / "+levels[game.level].goal}
+function spawnItem(){if(!game||!game.running)return;const r=Math.random(),type=r<.72?"gift":r<.87?"star":"coal",el=document.createElement("span");el.className="item";el.textContent=type==="gift"?["🎁","🎀","🧸","🍬"][Math.floor(Math.random()*4)]:type==="star"?"⭐":"🪨";const x=28+Math.random()*(innerWidth-56);el.style.left=x+"px";$("game").appendChild(el);game.items.push({el,x,y:-45,speed:levels[game.level].speed*(.8+Math.random()*.45),type});game.spawnTimer=setTimeout(spawnItem,levels[game.level].delay)}
+function gameStep(){if(!game||!game.running)return;const bottom=innerHeight-105;for(let i=game.items.length-1;i>=0;i--){const it=game.items[i];it.y+=it.speed;it.el.style.transform="translateY("+it.y+"px)";if(it.y>bottom-28&&it.y<bottom+25&&Math.abs(it.x-game.x)<54){it.el.remove();game.items.splice(i,1);if(it.type==="coal"){game.score=Math.max(0,game.score-1);tone(170,audio?audio.currentTime:0,.15,.08,"sawtooth")}else{game.score+=it.type==="star"?2:1;chime()}updateScore();if(game.score>=levels[game.level].goal){winLevel();return}}else if(it.y>innerHeight+20){it.el.remove();game.items.splice(i,1)}}game.frame=requestAnimationFrame(gameStep)}
+function showGame(level){$("game").style.display="block";$("level").textContent="Nivel "+(level+1);game={level,score:0,items:[],x:innerWidth/2,running:true};$("hint").textContent=level===0?"Desliza el dedo para mover la cesta. Atrapa 🎁 y ⭐; evita 🪨.":"¡Ahora va más rápido! Las estrellas ⭐ valen doble."; $("hint").style.opacity=1;setTimeout(()=>$("hint").style.opacity=0,4500);updateScore();spawnItem();game.frame=requestAnimationFrame(gameStep)}
+function moveBasket(x){if(!game)return;game.x=Math.max(32,Math.min(innerWidth-32,x));$("basket").style.left=game.x+"px"}
+$("game").addEventListener("pointerdown",e=>{e.preventDefault();moveBasket(e.clientX)});
+$("game").addEventListener("pointermove",e=>{if(e.buttons||e.pointerType==="touch"){e.preventDefault();moveBasket(e.clientX)}});
+window.addEventListener("resize",()=>{if(game)moveBasket(Math.min(innerWidth-32,game.x))});
+function winLevel(){const level=game.level;game.running=false;clearTimeout(game.spawnTimer);cancelAnimationFrame(game.frame);game.items.forEach(i=>i.el.remove());game=null;$("game").style.display="none";confetti(["🎉","✨","⭐","💚"],25);showModal("🏆",levels[level].title+"\n\n"+levels[level].message,false,level===0?()=>showGame(1):finishGame)}
+function finishGame(){$("show").classList.add("visible");setTimeout(()=>$("grid").classList.add("visible"),900);confetti(["🎁","🎉","✨","💚"],24)}
+})();
+</script>
+</body>
+</html>
